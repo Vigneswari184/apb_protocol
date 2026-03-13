@@ -1,0 +1,71 @@
+Task:
+
+    Update and debug the RTL design to properly integrate the APB components and correct the FSM behavior.
+
+Requirements:
+
+1. Module Integration
+
+    - Instantiate both apb_master and apb_slave modules inside the apb_top module (DUT).
+
+    - Ensure correct signal connections between the master and slave according to the APB protocol.
+
+    -Properly connect the following signals between modules:
+
+PCLK
+PRESETn
+PADDR
+PWRITE
+PWDATA
+PRDATA
+PSEL
+PENABLE
+PREADY
+
+2. Clock and Reset Handling
+
+    Ensure both apb_master and apb_slave receive the same clock (PCLK) and active-low reset (PRESETn) signals from the top module.
+
+    Reset logic must properly initialize all internal registers and FSM states.
+
+3.State Machine Fix
+
+    Identify and correct the state transition issues in the APB master state machine.
+
+    Ensure the FSM correctly follows the APB transaction phases:
+
+        IDLE
+        SETUP
+        ACCESS
+
+    Transitions must comply with APB timing rules and PREADY behavior.
+
+4.Assertions
+
+     Add SystemVerilog assertions to verify correct protocol behavior in the testbench.
+
+    Assertions must check conditions such as:
+
+        PENABLE asserted only after PSEL
+
+        Valid state transitions in the FSM
+
+        Proper response when PREADY is asserted
+        
+5.Assertion Failure Handling
+
+    For all assertion failures, use:
+
+    $error("message");
+
+    Do not use $display() for assertion failures.
+
+6.Quality Requirements
+
+The updated RTL must:
+
+    Compile without errors
+
+    Pass simulation with the provided testbench
+
+    Produce no lint warnings
